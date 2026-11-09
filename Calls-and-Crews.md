@@ -2,10 +2,41 @@
 
 ## AMPDS call codes
 
-Each call receives an **Einsatzcode** from Vienna's code list, stored in `Data/einsatzcodes.csv` (source: Einsatzcodes Wien, einsatzcodes.at, as of 06.01.2025).
+Each emergency call receives a code made of three parts: a **prefix**, a **determinant level (letter)**, and a **suffix**. Together they decide which units are dispatched.
 
-The code decides what is dispatched:
+### 1. Prefix: Main Problem Category
 
+A number identifying the primary complaint.
+
+- **Example:** `17` = Fall
+
+### 2. Letter: Priority Level
+
+The letter indicates urgency, ranging from **Ω (lowest)** to **E (highest)**.
+
+- **Ω, A, B** = BLS calls (Basic Life Support)
+- **C, D ** = ALS calls (Advanced Life Support)
+- **E** = Highest Priority. Any units are dispatched. Eg. CPR both BLS-Cars, ALS-Cars, Emergency doctor, police and firebrigade are dispatched to ensure fastest time to quality CPR. More information in German and English here: [English: ProQuest: Vienna police AED study](https://www.proquest.com/docview/2819414524?sourcetype=Scholarly%20Journals), [English: Lifesaver app story (vienna.at)](https://www.vienna.at/use-in-leisure-time-viennese-paramedic-couple-saved-family-fathers-life/9570719), 
+[ORF Wien: Überlebenschancen nach Reanimation gestiegen](https://wien.orf.at/stories/3302166/), [ORF Wien: Lebensretter-App](https://wien.orf.at/stories/3314941/)
+
+**Example:** `09E01` = Echo-level call for active CPR
+
+### 3. Suffix: Specific Problem and Context
+
+A number-letter combination that narrows down the exact situation.
+
+**Example:** `17B01P`
+
+| Part | Meaning |
+|------|---------|
+| `17` | Fall |
+| `B` | Beta priority (BLS) |
+| `01` | Possibly dangerous body part injured |
+| `P` | Public location |
+
+### Result
+
+The complete code determines which resources are dispatched to the call.
 | Resource | Meaning |
 |---|---|
 | **RTW** | Rettungswagen, the ambulance |
