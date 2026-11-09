@@ -2,7 +2,7 @@
 
 ## Requirements
 
-- Cities: Skylines II, game version `1.*`
+- Cities: Skylines II, game version 1.6.0f1
 - A Paradox account (for Paradox Mods)
 
 ## Steps
