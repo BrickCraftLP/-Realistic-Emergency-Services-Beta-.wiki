@@ -13,7 +13,7 @@ The code decides what is dispatched:
 | **Police** | Sent for matching codes |
 | **Fire brigade** | Sent for matching codes |
 
-Based on the AMPDS system from Vienna (Wiener Berufrettung) via the website [Https://www.Einsatzcodes.at7](https://einsatzcodes.at/index.php?)
+Based on the AMPDS system from Vienna (Wiener Berufrettung) via the website [Einsatzcodes.at](https://einsatzcodes.at/index.php?)
 
 ## Unit callsigns and live call status
 
