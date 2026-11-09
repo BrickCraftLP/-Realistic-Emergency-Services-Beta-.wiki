@@ -11,15 +11,16 @@ This page covers who sends ambulances, when they are available, and where patien
 
 ## Ambulance Depot
 
-A new station type with **no beds** that houses many ambulances. The number of ambulances per depot is configurable.
+A new station type with **no beds** that houses many ambulances. The number of ambulances per depot is globally configurable.
 
 - Once at least one depot exists, **hospitals stop dispatching ambulances**. Hospitals keep treating patients and (for some codes) send emergency doctor cars, see [Calls and Crews](Calls-and-Crews).
-- This mirrors the real Vienna system, where ambulances are stationed at dedicated bases instead of hospitals.
+- Currently only one ambulance building available. More variants with varying capacities soon. 
+- Custom Depots planned in the future, though release date is known. 
 
 ## Depot-only availability
 
-An ambulance that is returning from a call does **not** accept new calls until it is back at its depot. This avoids the vanilla effect of an ambulance across town instantly grabbing a call.
-
+- possibility of disabling vanilla feature that ambulances can take new job directly after leaving hospital. 
+ 
 *Implementation:* `DepotOnlyDispatchSystem` clears `HasAvailableAmbulances` on hospitals, and `AmbulanceReturnSystem` marks returning ambulances `Disabled` so vanilla will not dispatch them. See [Architecture](Architecture).
 
 ## Bed-aware transport
@@ -28,6 +29,7 @@ Ambulances only drive to hospitals that:
 
 1. have a free bed, and
 2. can treat the patient.
+3. Specialised hospitals and capacity for each different hospital unit eg. Accident unit and emergency unit coming in later updates
 
 If **no** hospital qualifies, vanilla ranking is used as a fallback, so patients are never stranded.
 
@@ -43,3 +45,4 @@ If **no** hospital qualifies, vanilla ranking is used as a fallback, so patients
 
 - Place depots near dense areas rather than next to hospitals; response time is driven by distance from the depot.
 - Having more than one depot spreads coverage and keeps returning ambulances from clustering.
+- Not every call results in a transport to a hospital. Units then drive to the depot and are available from there. Unless settings is toggled off. 
