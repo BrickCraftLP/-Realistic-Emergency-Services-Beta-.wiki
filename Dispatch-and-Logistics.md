@@ -7,6 +7,7 @@ This page covers who sends ambulances, when they are available, and where patien
 - Every hospital dispatches its own ambulances.
 - A returning ambulance can immediately accept a new call, wherever it is.
 - Patients are routed by travel cost; a full hospital only receives a small penalty.
+- Vanila hospitals have a dipropionate amount of free Beds (Currently only vanilla capacities changed based on percentage. Custom capacities soon )
 
 ## Ambulance Depot
 
@@ -34,7 +35,9 @@ If **no** hospital qualifies, vanilla ranking is used as a fallback, so patients
 
 ## Bed capacity
 
-Hospital bed counts can be scaled by a percentage. Use this to make hospitals fill up more (or less) readily, which in turn exercises the bed-aware transport logic.
+- Hospital bed counts can be scaled by a percentage. Use this to make hospitals fill up more (or less) readily, which in turn exercises the bed-aware transport logic.
+
+- If no beds are available within the city ambulances may drive to neighbouring cities to drop off patients (Toggle coming in future updates) 
 
 ## Tips
 
